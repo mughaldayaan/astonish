@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astonish Pizza</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+     /* navbar */
+
+    nav {
+      width: 100%;
+      background-color:black;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+    }
+
+    .navbar img {
+      width: 80px;
+      height: auto;
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      font-style: italic;
+    }
+
+    .nav-links ul li {
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links ul li:hover {
+      color: grey;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+       
+    }
+
+    .search-box input {
+      padding: 6px 8px;
+      border: none;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .search-box button {
+      background-color: grey;
+      font-style: italic;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .search-box button:hover {
+      background-color:darkgrey;
+      color: grey;
+    }
+
+   
+    .menu-icon {
+      display: none;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background-color:black;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        display: none;
+        padding: 15px 0;
+        font-style: italic;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links ul {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .menu-icon {
+        display: block;
+      }
+
+      .search-box {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    /* PART 1 */
+    .pizza {
+      background-image: url('pizza1.PNG'); 
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+      color: white;
+    }
+
+   
+    .pizza::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container > h1 {
+      font-size: 4.5rem;
+      font-weight: bold;
+      font-style: italic;
+      margin-bottom: 20px;
+      color:white;
+      animation: dayaan 3s ease-in-out 1s alternate infinite;
+    }
+
+    .container > h3 {
+      font-size: 1.8rem;
+      font-style: italic;
+      color: #fff;
+      animation: dayaan 3s ease-in-out 1s alternate infinite;
+    }
+
+    @keyframes dayaan {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(50px);
+      }
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 992px) {
+      .pizza {
+        height: 80vh;
+      }
+
+      .container > h1 {
+        font-size: 3rem;
+      }
+
+      .container > h3 {
+        font-size: 1.3rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .pizza {
+        height: 70vh;
+        padding: 20px;
+      }
+
+      .container > h1 {
+        font-size: 2.2rem;
+      }
+
+      .container > h3 {
+        font-size: 1rem;
+      }
+    }
+
+ /* --- PART 2 --- */
+    .grid {
+      width: 100%;
+      padding: 50px 20px;
+      text-align: center;
+      background-color: grey;
+    }
+
+    .heading1, .heading2 {
+      font-size: 2.5rem;
+      font-style: italic;
+      margin-bottom: 40px;
+      animation: dayaan2 3s ease-in-out 3s alternate infinite;
+      color: rgba(0, 0, 0, 0.6);
+    }
+
+    @keyframes dayaan2 {
+      from { letter-spacing: 1px; }
+      to { letter-spacing: 5px; }
+    }
+
+    /* Grid of flavours */
+    .flavour, .flavour-second, .special {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      justify-items: center;
+      margin-bottom: 50px;
+    }
+
+    .flavour > div,
+    .flavour-second > div,
+    .special > div {
+      width: 100%;
+      max-width: 280px;
+      height: 300px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 10px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      animation: dayaan3 3s ease-in-out 3s alternate infinite;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .flavour > div:hover,
+    .flavour-second > div:hover,
+    .special > div:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes dayaan3 {
+      from { transform: translateX(0); }
+      to { transform: translateX(20px); }
+    }
+
+    .flavour h3,
+    .flavour-second h3,
+    .special h3 {
+      text-align: center;
+      font-size: 1.5rem;
+      color:orange;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+      margin-top: 10px;
+    }
+
+    .flavour p,
+    .flavour-second p,
+    .special p {
+      text-align: center;
+      font-style: italic;
+      font-size: 1rem;
+      color: white;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+      margin-top: 10px;
+    }
+
+    /* Individual flavour backgrounds */
+    .flavour1 { background-image: url('bihari.jfif'); }
+    .flavour2 { background-image: url('fajita.jfif'); }
+    .flavour3 { background-image: url('supreme.jfif'); }
+    .flavour4 { background-image: url('tikka.jfif'); }
+    .flavour5 { background-image: url('cheese.jfif'); }
+    .flavour6 { background-image: url('hot.jfif'); }
+    .flavour7 { background-image: url('signature.jfif'); }
+    .flavour8 { background-image: url('double.jfif'); }
+    .flavour9 { background-image: url('bbq.jfif'); }
+
+    /* Responsive Text Scaling */
+    @media (max-width: 768px) {
+      .heading1, .heading2 { font-size: 2rem; }
+      .flavour p, .flavour-second p, .special p { font-size: 0.9rem; }
+    }
+
+    @media (max-width: 480px) {
+      .heading1, .heading2 { font-size: 1.6rem; }
+      .flavour > div, .flavour-second > div, .special > div {
+        height: 250px;
+      }
+    }
+
+
+    /* ===== Part 3: Astonish Pizza House Section ===== */
+
+.heading4 {
+  text-align: center;
+  background-color: black;
+  color: rgb(167, 162, 162);
+  font-style: italic;
+  font-size: 2.2rem;
+  width: 100%;
+  padding: 15px 0;
+}
+
+
+ .class {  
+  background-color: rgb(167, 162, 162);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  padding: 40px 20px;
+}
+
+
+.container2 {
+  background-color: rgb(221, 215, 215);
+  width: 400px;
+  max-width: 90%;
+  height: auto;
+  padding: 20px;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: rgb(30, 30, 30);
+  border-radius: 10px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+
+.container3 img {
+  width: 400px;
+  max-width: 90%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease-in-out;
+}
+
+.container3 img:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Responsive Design ===== */
+
+/* Tablets and smaller screens */
+@media (max-width: 992px) {
+  .heading4 {
+    font-size: 1.8rem;
+  }
+
+  .class {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .container2 {
+    font-size: 1rem;
+    padding: 15px;
+  }
+
+  .container3 {
+    position: static;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 576px) {
+  .heading4 {
+    font-size: 1.5rem;
+  }
+
+  .container2 {
+    font-size: 0.95rem;
+  }
+
+  .container3 img {
+    width: 100%;
+  }
+}
+
+          /* part 4 */
+/* ===== Online Delivery Section ===== */
+.delivery-section {
+  background-color: #f7f3f0;
+  padding: 60px 20px;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+.delivery-heading {
+  font-size: 2.5rem;
+  color:black;
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.delivery-subtitle {
+  color: black;
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+  font-style: italic;
+}
+
+
+.delivery-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+
+.delivery-image img {
+  width: 400px;
+  max-width: 100%;
+  border-radius: 15px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease-in-out;
+}
+
+.delivery-image img:hover {
+  transform: scale(1.05);
+}
+
+
+.delivery-form {
+  background-color:grey;
+  padding: 30px;
+  border-radius: 15px;
+  width: 400px;
+  max-width: 100%;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+  text-align: left;
+}
+
+.delivery-form h2 {
+  text-align: center;
+  color:black;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.delivery-form label {
+  display: block;
+  margin-bottom: 5px;
+  color: black;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.delivery-form input,
+.delivery-form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+.delivery-form input:focus,
+.delivery-form select:focus {
+  border-color: blue;
+  box-shadow: 0 0 5px rgba(12, 24, 68, 0.3);
+}
+
+.delivery-form button {
+  width: 100%;
+  padding: 12px;
+  background-color: black;
+  color: white;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-style: italic;
+}
+
+.delivery-form button:hover {
+  background-color: darkgray;
+}
+
+/* ===== Responsive Design ===== */
+
+/* Tablets */
+@media (max-width: 992px) {
+  .delivery-heading {
+    font-size: 2rem;
+  }
+
+  .delivery-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .delivery-form {
+    width: 90%;
+  }
+}
+
+/* Mobiles */
+@media (max-width: 576px) {
+  .delivery-heading {
+    font-size: 1.6rem;
+  }
+
+  .delivery-subtitle {
+    font-size: 1rem;
+  }
+
+  .delivery-form {
+    padding: 20px;
+  }
+}
+
+
+</style>
+
+<body> 
+          <!-- navbar -->
+         <nav>
+    <div class="navbar">
+      <img src="pizza.PNG" alt="Logo">
+      <div class="menu-icon" id="menu-icon">&#9776;</div>
+
+      <div class="nav-links" id="nav-links">
+        <ul>
+          <li>Home</li>
+          <li>About</li>
+          <li>Contact Us</li>
+          <li>Services</li>
+          <li>Menu</li>
+          <li>Delivery</li>
+        </ul>
+        <div class="search-box">
+          <input type="text" placeholder="Search" style=" border-radius: 40%;">
+          <button type="button">Search</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+ <!-- part 1 -->
+  <div class="pizza">
+    <div class="container">
+      <h1>Welcome To My Astonish Pizza</h1>
+      <h3>Branch: Kohsar Latifabad Hyderabad</h3>
+    </div>
+  </div>
+
+                         <!-- part 2 -->
+      <!-- part 2 -->
+  <div class="grid">
+    <h1 class="heading1">Flavours Of Astonish Pizza</h1>
+
+    <div class="flavour">
+      <div class="flavour1">
+        <h3>Bihari Tikka</h3>
+        <p>Bihari pizza blends Italian crust with traditional Bihari kebab spices — a smoky, rich delight.</p>
+      </div>
+      <div class="flavour2">
+        <h3>Fajita</h3>
+        <p>Fire-roasted tomato sauce, grilled chicken, and caramelized peppers create this Mexican-inspired pizza.</p>
+      </div>
+      <div class="flavour3">
+        <h3>Chicken Supreme</h3>
+        <p>Loaded with juicy chicken, bell peppers, and mozzarella — a pizza lover’s favorite.</p>
+      </div>
+    </div>
+
+    <div class="flavour-second">
+      <div class="flavour4">
+        <h3>Chicken Tikka</h3>
+        <p>Juicy marinated chicken tikka pieces on a soft crust, finished with creamy toppings.</p>
+      </div>
+      <div class="flavour5">
+        <h3>Cheese Melt</h3>
+        <p>Thin, crispy crust folded with layers of melted cheese and savory toppings.</p>
+      </div>
+      <div class="flavour6">
+        <h3>Hot and Spicy</h3>
+        <p>Turn up the heat with chili peppers, jalapeños, and fiery sauces for spice lovers.</p>
+      </div>
+    </div>
+
+    <div class="special">
+      <h1 class="heading2">Special Flavours</h1>
+      <div class="flavour7">
+        <h3>Signature Scorpion</h3>
+        <p>A bold, fiery pizza featuring scorpion peppers — not for the faint-hearted!</p>
+      </div>
+      <div class="flavour8">
+        <h3>Double Cheese</h3>
+        <p>Twice the cheese, twice the joy — creamy, stretchy, and deliciously rich.</p>
+      </div>
+      <div class="flavour9">
+        <h3>BBQ Pizza</h3>
+        <p>Smoky BBQ sauce, grilled chicken, onions, and melted cheese baked to perfection.</p>
+      </div>
+    </div>
+  </div>
+                                      <!-- part 3 -->
+    <h1 class="heading4 "> 🍕 Astonish Pizza House </h1>
+    <div class="class " >
+    <div class="container2">
+        <h4 >
+           
+            Welcome to Astonish Pizza House, where every slice tells a story of flavor, freshness, and perfection! We
+            take pride in crafting mouthwatering pizzas made from the finest ingredients — hand-tossed dough, rich
+            tomato sauce, and gooey, melted cheese that stretches with every bite. Whether you crave classic Margherita,
+            spicy Pepperoni, or our signature Astonish Special, we serve pizzas that satisfy every craving.
+
+            Our cozy ambiance, friendly staff, and freshly baked aroma make every visit an experience to remember. Dine
+            in, take out, or order online — at Astonish Pizza House, you don’t just eat pizza… you feel the
+            astonishment!
+        </h4>
+    </div>
+    <div class="container3">
+        <img src="house.jpg" alt="not found">
+    </div>
+</div>
+
+
+            <!--part 4  -->
+            <!-- Online Delivery Section -->
+<section class="delivery-section">
+  <h1 class="delivery-heading">🚗 Online Delivery - Astonish Pizza House</h1>
+  <p class="delivery-subtitle">
+    Get your favorite pizza delivered hot and fresh right to your doorstep!  
+    Order online and enjoy the taste of Astonish Pizza anytime, anywhere.
+  </p>
+
+  <div class="delivery-container">
+    <div class="delivery-image">
+      <img src="delivery.jpg" alt="Pizza Delivery">
+    </div>
+
+    <div class="delivery-form">
+      <h2>Order Your Pizza</h2>
+      <form>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label for="address">Delivery Address</label>
+        <input type="text" id="address" placeholder="Enter your address" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="03XXXXXXXXX" required>
+
+        <label for="pizza">Select Pizza</label>
+        <select id="pizza" required>
+          <option value="">-- Choose your pizza --</option>
+          <option>Bihari Tikka</option>
+          <option>Chicken Fajita</option>
+          <option>BBQ Pizza</option>
+          <option>Double Cheese</option>
+          <option>Hot & Spicy</option>
+        </select>
+
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" min="1" max="10" value="1">
+
+        <button type="submit">Place Order</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+<!-- end footer -->
+              
+
+<footer class="footer-section" style="background-color: #0C1844;">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Left Logo -->
+      <div class="col left-logo">
+        <img src="Site.PNG" alt="Not Found">
+      </div>
+
+      <!-- Center Text -->
+      <div class="col center-text">
+        <h1 style="color: white;">© 2025 Astonish Pizza House. All Rights Reserved.</h1>
+      </div>
+
+      <!-- Right Logo -->
+      <div class="col right-logo">
+        <img src="Html.PNG" alt="Not Found">
+      </div>
+    </div>
+  </div>
+</footer>
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+            crossorigin="anonymous"></script>
+
+
+</body>
+</html>
